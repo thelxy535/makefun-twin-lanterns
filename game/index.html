@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twin Lanterns — Spot the Difference</title>
+<meta name="description" content="A hand-drawn spot-the-difference game: three illustrated scenes, ten hidden changes in each.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <svg class="lantern" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3v5" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 12h20l-3-4H17z" fill="#c0392b"/>
+        <rect x="13" y="12" width="22" height="26" rx="7" fill="#ffd98a"/>
+        <rect x="13" y="12" width="22" height="26" rx="7" fill="none" stroke="#8a4b3a" stroke-width="2.6"/>
+        <path d="M19 14v22M24 13v24M29 14v22" stroke="#e8a15c" stroke-width="2.2"/>
+        <circle cx="24" cy="25" r="5" fill="#fff3d6"/>
+        <path d="M17 38h14l-2 5H19z" fill="#c0392b"/>
+        <path d="M24 43v3" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>The Twin Lanterns</h1>
+        <p>SPOT THE DIFFERENCE &middot; TEN CHANGES HIDE IN EACH PICTURE</p>
+      </div>
+    </div>
+    <div class="stats" role="status" aria-label="Game status">
+      <div class="stat remaining-stat">
+        <span class="stat-value" id="remainingValue">10</span>
+        <span class="stat-label">STILL TO FIND</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="foundValue">0 / 10</span>
+        <span class="stat-label">FOUND</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="timeValue">0:00</span>
+        <span class="stat-label">TIME</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="scoreValue">0</span>
+        <span class="stat-label">SCORE</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="mistakeValue">0</span>
+        <span class="stat-label">MISSES</span>
+      </div>
+    </div>
+  </header>
+
+  <nav id="levelbar" aria-label="Scenes and tools">
+    <div id="levelTabs" role="tablist"></div>
+    <div id="progressDots" aria-label="Differences found"></div>
+    <div class="tools">
+      <button id="hintButton" type="button" title="Reveal a hint (H)">&#128161; Hint <span id="hintCount">&times;3</span></button>
+      <button id="restartButton" type="button" title="Restart this scene (R)">&#8635; Restart</button>
+      <button id="soundButton" type="button" title="Toggle sound (M)" aria-pressed="true">&#128266;</button>
+    </div>
+  </nav>
+
+  <section id="stage">
+    <figure class="panel" id="panelLeft">
+      <div class="picture" data-side="left" tabindex="0"
+           aria-label="Original picture. Click a difference, or use arrow keys and Enter."></div>
+      <figcaption><span class="panel-tag">PICTURE A</span> The Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">
+      <span id="versusBadge">VS</span>
+      <span id="comboBadge"></span>
+    </div>
+    <figure class="panel" id="panelRight">
+      <div class="picture" data-side="right" tabindex="0"
+           aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></div>
+      <figcaption><span class="panel-tag twin">PICTURE B</span> The Twin &mdash; ten things changed</figcaption>
+    </figure>
+    <div id="winOverlay" hidden>
+      <div id="confetti" aria-hidden="true"></div>
+      <div class="win-card" role="dialog" aria-labelledby="winTitle">
+        <p class="win-kicker">SCENE COMPLETE</p>
+        <h2 id="winTitle">Every difference found!</h2>
+        <div id="winStars" aria-label="Star rating"></div>
+        <p id="winSummary"></p>
+        <div class="win-actions">
+          <button id="nextButton" type="button">Next scene &#8594;</button>
+          <button id="againButton" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="messagebar">
+    <p id="message" role="status" aria-live="polite"></p>
+    <p class="keys">Click either picture &middot; <kbd>&larr;&uarr;&darr;&rarr;</kbd> move lens
+      <kbd>Enter</kbd> mark &middot; <kbd>Tab</kbd> swap picture &middot; <kbd>H</kbd> hint
+      <kbd>R</kbd> restart &middot; <kbd>1</kbd>&ndash;<kbd>3</kbd> scene</p>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
